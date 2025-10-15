@@ -235,6 +235,10 @@ public final class CharTypes
         //   force masking here so caller need not do that.
         return sHexValues[ch & 0xFF];
     }
+    public static char hexToChar(int ch)
+    {
+        return HC[ch];
+    }
 
     public static void appendQuoted(StringBuilder sb, String content)
     {

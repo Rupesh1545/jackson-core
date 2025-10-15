@@ -1,8 +1,14 @@
 package com.fasterxml.jackson.core;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.fail;
+
 import java.io.*;
 import java.util.Arrays;
 
+import com.fasterxml.jackson.core.BaseTest.FiveMinuteUser;
+import com.fasterxml.jackson.core.BaseTest.FiveMinuteUser.Gender;
 import com.fasterxml.jackson.core.testsupport.MockDataInput;
 import com.fasterxml.jackson.core.testsupport.ThrottledInputStream;
 
@@ -536,6 +542,10 @@ public abstract class BaseTest
     }
 
     protected static String aposToQuotes(String json) {
+        return a2q(json);
+    }
+
+    protected static String a2q(String json) {
         return json.replace("'", "\"");
     }
 
